@@ -199,7 +199,7 @@ if (form) {
   const sendRequest = () => {
     if (sending) return; const v = k => (form.elements[k] && form.elements[k].value || "").trim();
     const contact = v("contact"); form.elements.contact.removeAttribute("aria-invalid");
-    if (contact.length < 5 || !(/@/.test(contact) || /\d{6,}/.test(contact.replace(/[\s()+-]/g, "")))) { form.elements.contact.setAttribute("aria-invalid", "true"); form.elements.contact.focus(); say("من فضلك اكتب رقم واتساب أو بريدك الإلكتروني لنتمكن من الرد عليك.", true); return; }
+    if (contact.length < 5 || !(/@/.test(contact) || /\d{6,}/.test(contact.replace(/[\s()+-]/g, "")))) { form.elements.contact.setAttribute("aria-invalid", "true"); form.elements.contact.focus(); say("من فضلك اكتب رقم واتساب لنتمكن من الرد عليك. ويمكنك كتابة بريدك الإلكتروني بدلًا منه.", true); return; }
     if (!(v("product") || v("notes") || FILES.length)) { form.elements.product.focus(); say("اكتب لنا نبذة عن المنتج، أو أضف ملفًا.", true); return; }
     if (!BD.inbox) { say("الإرسال غير متاح الآن. استخدم زر واتساب أو البريد أدناه.", true); return; }
     const fd = new FormData(); ["name", "company", "contact", "product", "category", "qty", "finishing", "date", "destination", "notes", "website"].forEach(k => fd.append(k, v(k)));
@@ -213,7 +213,7 @@ if (form) {
       let r = {}; try { r = JSON.parse(x.responseText); } catch (e) {}
       done();
       if (x.status === 200 && r.ok) { say(""); showSent(r.ref); return; }
-      say(x.status === 413 ? "ملفاتك كبيرة (الحد 18 ميجابايت للجميع). احذف بعضها، أو أرسل طلبك أولًا وشارك الملفات الكبيرة على واتساب." : x.status === 429 ? "طلبات كثيرة من هذا الاتصال. حاول لاحقًا أو استخدم واتساب." : r.error === "contact" ? "من فضلك اكتب رقم واتساب أو بريدك الإلكتروني لنتمكن من الرد عليك." : "لم نتمكن من إرسال طلبك الآن. طلبك محفوظ هنا: أرسله بزر واتساب أو البريد بدلًا من ذلك.", true);
+      say(x.status === 413 ? "ملفاتك كبيرة (الحد 18 ميجابايت للجميع). احذف بعضها، أو أرسل طلبك أولًا وشارك الملفات الكبيرة على واتساب." : x.status === 429 ? "طلبات كثيرة من هذا الاتصال. حاول لاحقًا أو استخدم واتساب." : r.error === "contact" ? "من فضلك اكتب رقم واتساب لنتمكن من الرد عليك. ويمكنك كتابة بريدك الإلكتروني بدلًا منه." : "لم نتمكن من إرسال طلبك الآن. طلبك محفوظ هنا: أرسله بزر واتساب أو البريد بدلًا من ذلك.", true);
     };
     x.onerror = x.ontimeout = () => { done(); say("لم نتمكن من إرسال طلبك الآن. طلبك محفوظ هنا: أرسله بزر واتساب أو البريد بدلًا من ذلك.", true); };
     x.send(fd);

@@ -199,7 +199,7 @@ if (form) {
   const sendRequest = () => {
     if (sending) return; const v = k => (form.elements[k] && form.elements[k].value || "").trim();
     const contact = v("contact"); form.elements.contact.removeAttribute("aria-invalid");
-    if (contact.length < 5 || !(/@/.test(contact) || /\d{6,}/.test(contact.replace(/[\s()+-]/g, "")))) { form.elements.contact.setAttribute("aria-invalid", "true"); form.elements.contact.focus(); say("Please add your WhatsApp number or email so we can reply.", true); return; }
+    if (contact.length < 5 || !(/@/.test(contact) || /\d{6,}/.test(contact.replace(/[\s()+-]/g, "")))) { form.elements.contact.setAttribute("aria-invalid", "true"); form.elements.contact.focus(); say("Please add your WhatsApp number so we can reply. An email works too.", true); return; }
     if (!(v("product") || v("notes") || FILES.length)) { form.elements.product.focus(); say("Tell us a little about the product, or add a file.", true); return; }
     if (!BD.inbox) { say("Sending is not available right now. Please use WhatsApp or email below.", true); return; }
     const fd = new FormData(); ["name", "company", "contact", "product", "category", "qty", "finishing", "date", "destination", "notes", "website"].forEach(k => fd.append(k, v(k)));
@@ -213,7 +213,7 @@ if (form) {
       let r = {}; try { r = JSON.parse(x.responseText); } catch (e) {}
       done();
       if (x.status === 200 && r.ok) { say(""); showSent(r.ref); return; }
-      say(x.status === 413 ? "Your files are too big (18 MB in total). Remove some, or send your request first and share the big files on WhatsApp." : x.status === 429 ? "Too many requests from this connection. Please try again later, or use WhatsApp." : r.error === "contact" ? "Please add your WhatsApp number or email so we can reply." : "We could not send your request just now. Your brief is safe here: send it with the WhatsApp or email button instead.", true);
+      say(x.status === 413 ? "Your files are too big (18 MB in total). Remove some, or send your request first and share the big files on WhatsApp." : x.status === 429 ? "Too many requests from this connection. Please try again later, or use WhatsApp." : r.error === "contact" ? "Please add your WhatsApp number so we can reply. An email works too." : "We could not send your request just now. Your brief is safe here: send it with the WhatsApp or email button instead.", true);
     };
     x.onerror = x.ontimeout = () => { done(); say("We could not send your request just now. Your brief is safe here: send it with the WhatsApp or email button instead.", true); };
     x.send(fd);

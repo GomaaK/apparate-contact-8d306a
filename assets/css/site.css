@@ -713,3 +713,8 @@ main img[width][height]{height:auto}
 @media (min-width:901px){.startpage .preview{position:sticky;top:92px;align-self:start}.startpage .preview pre{flex:none;min-height:140px;max-height:34vh}}
 
 .startpage .quick{margin-top:30px;margin-bottom:6px}.startpage .steps{margin-top:26px}
+
+.quick .qtxt b{font-size:19px}.quick .btn.wa{padding:16px 30px;font-size:17px;box-shadow:0 12px 30px -12px rgba(37,211,102,.7)}.quick .btn.wa svg{width:22px;height:22px}
+.wafab{position:fixed;z-index:60;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;background:#25D366;color:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 10px 28px -8px rgba(0,0,0,.55);transition:transform .25s var(--ease)}
+.wafab:hover{transform:translateY(-2px)}.wafab svg{width:24px;height:24px}
+@media (max-width:640px){.wafab{padding:14px}.wafab span{display:none}}
